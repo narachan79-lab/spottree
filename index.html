@@ -264,13 +264,14 @@
   .hero-tile .t-sub {
     display: block;
     margin-top: 4px;
+    padding: 0 4px;
     font-size: clamp(9px, 2vw, 12.5px);
     font-weight: 600;
     line-height: 1.25;
     color: rgba(255, 255, 255, 0.9);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .hero-cta {
     display: flex;
