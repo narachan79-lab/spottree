@@ -388,6 +388,7 @@
     color: var(--navy);
   }
   .prog-cat.lady { background: #FBF1F4; color: #8B2B4B; }
+  .prog-cat.senior { background: #FCF6E0; color: #80670C; }
   .prog-age { font-size: 12px; color: var(--muted); font-weight: 600; }
   .prog-body h3 { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
   .prog-body p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); flex: 1; }
@@ -1034,9 +1035,10 @@
         <p>카드를 누르면 프로그램 상세 내용과 상담 버튼을 바로 볼 수 있어요.</p>
       </div>
       <div class="tabs" role="tablist">
-        <button class="tab active" data-filter="all" type="button">전체 (6)</button>
+        <button class="tab active" data-filter="all" type="button">전체 (7)</button>
         <button class="tab" data-filter="youth" type="button">유소년 · 청소년 (3)</button>
         <button class="tab" data-filter="lady" type="button">여성 · 댄스 · 에어로빅 (3)</button>
+        <button class="tab" data-filter="senior" type="button">어르신 · 효도 (1)</button>
       </div>
       <div class="prog-grid" id="progGrid"></div>
     </div>
@@ -1454,6 +1456,22 @@ const PROGRAMS = [
       "특징: 숏츠 영상 제작",
       "효과: 유연성 · 리듬감 · 표현력 · 자신감"
     ]
+  },
+  {
+    id: "senior-gift",
+    cat: "senior",
+    catLabel: "효도 선물형",
+    age: "65세 이상 · 주 2회 · 정원 8명",
+    title: "부모님 건강 선물권 (어르신 스포츠)",
+    img: "assets/prog-senior-health.jpg",
+    desc: "자녀분이 부모님께 선물하는 소수정예 맞춤 건강관리! 국민체력100 기준 체력 측정부터 맞춤 운동, 변화 리포트 발송까지 한 번에 챙겨 드립니다.",
+    points: [
+      "1개월 시작 과정 (20만 원): 주 2회·8회 · 사전+4주 측정 · 1개월 리포트",
+      "2개월 습관 과정 (36만 원): 주 2회·16회 · 측정 3회 · 변화 비교 리포트",
+      "3개월 완성 과정 (48만 원): 주 2회·24회 · 측정 4회 · 종합 리포트 + 홈트 처방",
+      "특징: 무릎·허리 부담 적은 의자 근력·균형 운동 · 결과 리포트 자녀분 발송",
+      "안내: VAT 포함 · 사전 상담 후 일정 확정 (전화 02-2618-1715)"
+    ]
   }
 ];
 
@@ -1465,7 +1483,7 @@ function renderPrograms(filter = "all") {
       <img class="prog-img" src="${p.img}" alt="${p.title}">
       <div class="prog-body">
         <div class="prog-meta">
-          <span class="prog-cat ${p.cat === 'lady' ? 'lady' : ''}">${p.catLabel}</span>
+          <span class="prog-cat ${p.cat === 'lady' ? 'lady' : (p.cat === 'senior' ? 'senior' : '')}">${p.catLabel}</span>
           <span class="prog-age">${p.age}</span>
         </div>
         <h3>${p.title}</h3>
