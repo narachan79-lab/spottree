@@ -488,6 +488,97 @@
     margin-top: 2px;
   }
 
+  /* Floating animated KSPO plaque on right edge */
+  @keyframes plaqueFloat {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50% { transform: translateY(-7px) rotate(1.2deg); }
+  }
+  @keyframes plaqueSheen {
+    0% { transform: translateX(-140%) skewX(-20deg); }
+    55%, 100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  .floating-plaque {
+    position: fixed;
+    right: 12px;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    z-index: 80;
+    width: 78px;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(8, 32, 45, 0.28);
+    overflow: hidden;
+    cursor: pointer;
+    animation: plaqueFloat 3.6s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (min-width: 720px) {
+    .floating-plaque {
+      right: 22px;
+      bottom: auto;
+      top: 42%;
+      width: 98px;
+    }
+  }
+  .floating-plaque:hover {
+    animation-play-state: paused;
+    transform: scale(1.05);
+  }
+  .floating-plaque-img {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: #f5f6f8;
+  }
+  .floating-plaque-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .floating-plaque-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 55%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,244,196,0.55) 50%, rgba(255,255,255,0) 100%);
+    animation: plaqueSheen 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .floating-plaque-label {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 9.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 4px 3px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 720px) {
+    .floating-plaque-label { font-size: 10.5px; padding: 5px 4px; }
+  }
+  .floating-plaque-close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 2;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(8, 32, 45, 0.72);
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .floating-plaque.hidden { display: none; }
+
   .air-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1248,6 +1339,15 @@
   </div>
 </div>
 
+<!-- Floating Animated Plaque Badge (Right Side) -->
+<div class="floating-plaque" id="floatingPlaque" role="button" tabindex="0" aria-label="KSPO 안전안심 체육시설 현판 보기">
+  <button class="floating-plaque-close" id="floatingPlaqueClose" type="button" aria-label="현판 닫기">×</button>
+  <div class="floating-plaque-img">
+    <img src="assets/kspo-award-2025-plaque.jpg" alt="KSPO 안전안심 체육시설 현판">
+  </div>
+  <div class="floating-plaque-label">안전안심<br>3년 연속</div>
+</div>
+
 <!-- Program Detail Modal -->
 <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal" style="max-height:92vh;">
@@ -1448,6 +1548,33 @@ document.querySelectorAll(".faq-q").forEach(btn => {
 });
 
 renderPrograms("all");
+
+const floatingPlaque = document.getElementById("floatingPlaque");
+const floatingPlaqueClose = document.getElementById("floatingPlaqueClose");
+if (floatingPlaque) {
+  const openPlaque = (e) => {
+    if (e.target === floatingPlaqueClose) return;
+    const img = document.getElementById("modalImg");
+    img.src = "assets/kspo-award-2025-plaque.jpg";
+    img.alt = "KSPO 안전안심 체육시설 실물 현판";
+    document.getElementById("modalTitle").textContent = "안전안심 체육시설 3년 연속 선정";
+    document.getElementById("modalDesc").textContent = "서울스포트리는 서울올림픽기념국민체육진흥공단(KSPO) 안전안심 체육시설 평가에서 2024 · 2025 · 2026년 3년 연속 선정된 공식 인증 시설입니다.";
+    document.getElementById("modalPoints").innerHTML =
+      "<div>· 주관: 서울올림픽기념국민체육진흥공단(KSPO)</div>" +
+      "<div>· 선정: 2024 · 2025 · 2026년 3년 연속</div>";
+    modalBg.classList.add("show");
+  };
+  floatingPlaque.addEventListener("click", openPlaque);
+  floatingPlaque.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPlaque(e); }
+  });
+}
+if (floatingPlaqueClose) {
+  floatingPlaqueClose.addEventListener("click", (e) => {
+    e.stopPropagation();
+    floatingPlaque.classList.add("hidden");
+  });
+}
 </script>
 </body>
 </html>
