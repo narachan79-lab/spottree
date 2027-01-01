@@ -1295,7 +1295,10 @@
       <div class="tuition" id="tuition">
         <div class="tuition-head">
           <span class="tuition-kicker">2027 정규반 수강료</span>
-          <span class="tuition-price">주 1회 <strong>10만 원</strong></span>
+          <div style="text-align:right;line-height:1.25;">
+            <span class="tuition-price" style="display:block;">주 1회 <strong>10만 원</strong></span>
+            <span style="display:block;margin-top:4px;font-size:12px;font-weight:500;color:rgba(255,255,255,.78);">(미취학 아동 상이함)</span>
+          </div>
         </div>
         <p class="tuition-note">※ 프로그램·횟수별 상이 · 자세한 상담은 전화 문의 <a href="tel:02-2618-1715">02-2618-1715</a></p>
         <p class="tuition-sep">스키캠프 · 부모님 건강 선물권(효도 상품권) 등 별도 요금 프로그램은 각 안내를 확인해 주세요.</p>
@@ -1525,7 +1528,7 @@
             <span>정규반 수강료는 얼마인가요?</span>
             <span class="faq-arrow">▼</span>
           </button>
-          <div class="faq-a"><strong style="color:var(--navy);">정규반 수강료는 주 1회 10만 원입니다.</strong> (※ 프로그램·횟수별 상이하므로 자세한 상담은 전화 문의 02-2618-1715로 확인해 주세요.) 스키캠프와 부모님 건강 선물권(효도 상품권)은 별도의 요금 구조로 운영됩니다. 2027년 새로 문을 여는 바레·라인댄스 정규반도 주 1회 10만 원 기준이며, 사전 문의를 받고 있습니다.</div>
+          <div class="faq-a"><strong style="color:var(--navy);">정규반 수강료는 주 1회 10만 원(미취학 아동 상이함)입니다.</strong> (※ 프로그램·횟수별 상이하므로 자세한 상담은 전화 문의 02-2618-1715로 확인해 주세요.) 스키캠프와 부모님 건강 선물권(효도 상품권)은 별도의 요금 구조로 운영됩니다. 2027년 새로 문을 여는 바레·라인댄스 정규반도 주 1회 10만 원 기준이며, 사전 문의를 받고 있습니다.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">
@@ -1847,7 +1850,7 @@ document.querySelectorAll(".tab").forEach(btn => {
 const modalBg = document.getElementById("modalBg");
 // 별도 요금 구조(스키캠프·효도 상품권)에는 정규반 수강료 문구를 붙이지 않는다.
 const SEPARATE_FEE_IDS = ["ski-camp", "senior-gift"];
-const REGULAR_TUITION_LINE = "정규반 수강료: 주 1회 10만 원 (프로그램·횟수별 상이)";
+const REGULAR_TUITION_LINE = "정규반 수강료: 주 1회 10만 원 (미취학 아동 상이함 · 프로그램·횟수별 상이)";
 function openModal(id) {
   const p = PROGRAMS.find(x => x.id === id);
   if (!p) return;
