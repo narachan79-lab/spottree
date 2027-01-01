@@ -1167,10 +1167,133 @@
     margin-bottom: 8px;
   }
 
+  /* Intro video (27s promo reel) */
+  .intro-video {
+    background: linear-gradient(180deg, #0F3042 0%, var(--navy) 100%);
+    color: #fff;
+    padding: 26px 0 34px;
+  }
+  .intro-video + .trust-strip { margin-top: 22px; }
+  .iv-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(209, 175, 34, 0.42);
+    border-radius: 22px;
+    padding: 20px 16px 22px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  }
+  .iv-media {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #05151E;
+    border: 1px solid rgba(209, 175, 34, 0.6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+  .iv-media video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    background: #05151E;
+  }
+  .iv-copy { text-align: center; }
+  .iv-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .iv-copy h2 {
+    margin: 0 0 10px;
+    font-family: "Black Han Sans", "Pretendard", sans-serif;
+    font-weight: 400;
+    font-size: clamp(24px, 6vw, 36px);
+    line-height: 1.24;
+    color: #fff;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .iv-copy h2 span { color: var(--gold); }
+  .iv-lead {
+    margin: 0 auto 16px;
+    max-width: 560px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.86);
+    word-break: keep-all;
+  }
+  .iv-points {
+    list-style: none;
+    margin: 0 auto 18px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .iv-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(209, 175, 34, 0.14);
+    border: 1px solid rgba(209, 175, 34, 0.5);
+    color: #F4DC7A;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .iv-points li::before {
+    content: "✓";
+    color: var(--gold);
+    font-weight: 900;
+  }
+  .iv-points li small {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: rgba(244, 220, 122, 0.86);
+  }
+  .iv-actions { display: flex; justify-content: center; }
+  .iv-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .iv-note svg { flex: none; width: 15px; height: 15px; fill: var(--gold); }
+
   /* Responsive */
   @media (min-width: 720px) {
     .brand-tag { display: inline; }
     .hero { padding: 42px 0 46px; }
+    .intro-video { padding: 32px 0 40px; }
+    .intro-video + .trust-strip { margin-top: 26px; }
+    .iv-card {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      align-items: center;
+      gap: 34px;
+      padding: 26px 32px;
+    }
+    .iv-media { margin: 0; }
+    .iv-copy { text-align: left; }
+    .iv-lead { margin-left: 0; margin-right: 0; }
+    .iv-points { justify-content: flex-start; }
+    .iv-actions { justify-content: flex-start; }
+    .iv-note { justify-content: flex-start; }
     .hero-inner { gap: 28px; }
     .hero-trio { gap: 14px; }
     .hero-tile { aspect-ratio: 16 / 10; border-radius: 16px; }
@@ -1193,6 +1316,7 @@
   @media (min-width: 980px) {
     .prog-grid { grid-template-columns: repeat(3, 1fr); }
     .coach-grid { grid-template-columns: repeat(3, 1fr); }
+    .iv-card { grid-template-columns: 320px minmax(0, 1fr); gap: 40px; padding: 30px 40px; }
   }
 </style>
 </head>
@@ -1252,6 +1376,34 @@
             <span class="t-sub">건강 운동 · 근력 · 균형</span>
           </figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro video -->
+  <section id="intro-video" class="intro-video" aria-labelledby="introVideoTitle">
+    <div class="wrap">
+      <div class="iv-card">
+        <div class="iv-media">
+          <video controls playsinline preload="metadata" poster="assets/spottree-reels-poster.jpg" width="720" height="1280" aria-label="서울스포트리 27초 홍보 영상">
+            <source src="assets/spottree-reels-2027-web.mp4" type="video/mp4">
+            이 브라우저에서는 영상을 재생할 수 없어요. <a href="assets/spottree-reels-2027-web.mp4">홍보 영상 파일 보기</a>
+          </video>
+        </div>
+        <div class="iv-copy">
+          <span class="iv-kicker">서울스포트리 홍보 영상</span>
+          <h2 id="introVideoTitle">27초로 만나는 <span>서울스포트리</span></h2>
+          <p class="iv-lead">구로·고척·개봉에서 아이부터 어른까지 온 가족이 함께하는 공간. 유소년 축구·농구·방송댄스부터 성인 에어로빅·바레·라인댄스, 어르신 건강 운동까지 27초에 담았어요.</p>
+          <ul class="iv-points">
+            <li>20년 지도 노하우</li>
+            <li>3년 연속 안전안심 체육시설</li>
+            <li>정규반 주 1회 10만 원 <small>(미취학 아동 상이함)</small></li>
+          </ul>
+          <div class="iv-actions">
+            <button type="button" class="btn btn-gold" id="introTrialBtn">첫 수업 체험 신청</button>
+          </div>
+          <p class="iv-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2-3.74v7.48A4.5 4.5 0 0 0 16.5 12zM14.5 3.2v2.06a7 7 0 0 1 0 13.48v2.06a9 9 0 0 0 0-17.6z"/></svg>소리 켜고 전체화면으로 보실 수 있어요</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1871,9 +2023,10 @@ modalBg.addEventListener("click", e => { if (e.target === modalBg) modalBg.class
 
 // 첫 수업 체험 신청 모달
 const trialModal = document.getElementById("trialModal");
-const heroTrialBtn = document.getElementById("heroTrialBtn");
-if (trialModal && heroTrialBtn) {
-  heroTrialBtn.addEventListener("click", () => trialModal.classList.add("show"));
+if (trialModal) {
+  document.querySelectorAll("#heroTrialBtn, #introTrialBtn").forEach(btn => {
+    btn.addEventListener("click", () => trialModal.classList.add("show"));
+  });
   document.getElementById("trialClose").addEventListener("click", () => trialModal.classList.remove("show"));
   trialModal.addEventListener("click", e => { if (e.target === trialModal) trialModal.classList.remove("show"); });
 }
